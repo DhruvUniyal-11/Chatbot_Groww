@@ -1,6 +1,7 @@
 """FastAPI Web UI Server for Mutual Fund FAQ Assistant (Facts-Only RAG Chatbot)."""
 
 import logging
+import os
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -406,8 +407,10 @@ def chat_endpoint(request: ChatRequest):
     return response_data
 
 
-def start_server(host: str = "127.0.0.1", port: int = 8000):
+def start_server(host: str = "0.0.0.0", port: int = None):
     """Start FastAPI server with uvicorn."""
+    if port is None:
+        port = int(os.environ.get("PORT", 8000))
     logger.info(f"Starting Mutual Fund FAQ Assistant Web UI on http://{host}:{port}")
     uvicorn.run(app, host=host, port=port)
 
