@@ -19,7 +19,7 @@ flowchart TD
         A[20 Designated Public URLs] --> B[Web Extractor & DOM Sanitizer]
         B --> C[Structure-Aware Markdown Chunking]
         C --> D[Metadata Enrichment & Hash Check]
-        D --> E1[Dense Embeddings bge-large-en-v1.5]
+        D --> E1[Dense Embeddings bge-small-en-v1.5]
         D --> E2[Sparse BM25 Indexer]
         E1 --> F[(ChromaDB Local Store)]
         E2 --> F
@@ -93,7 +93,7 @@ flowchart TD
 ### 2.2 Vector Database & Hybrid Indexing Layer
 
 - **Hybrid Retrieval Strategy**: Reciprocal Rank Fusion (RRF) combining Dense Vectors ($w_{dense} = 0.6$) and Sparse Keyword BM25 ($w_{sparse} = 0.4$).
-- **Dense Vector Embeddings**: HuggingFace `BAAI/bge-large-en-v1.5` (1024 dimensions, Cosine Distance).
+- **Dense Vector Embeddings**: HuggingFace `BAAI/bge-small-en-v1.5` (384 dimensions, Cosine Distance).
 - **Sparse BM25 Indexing**: Exact keyword matching for financial acronyms (SIP, NAV, TER, ELSS, AUM, KIM, SID, PAN, AMC) and exact percentage/number figures.
 - **Vector DB Store**: ChromaDB Local Persistent Store (`chromadb.PersistentClient`) with HNSW payload indexing.
 

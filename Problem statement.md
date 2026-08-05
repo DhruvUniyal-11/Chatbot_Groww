@@ -160,7 +160,7 @@ RAG System Architecture Overview
 The system architecture follows a 6-tier Hybrid RAG pipeline designed for sub-4-second latency and zero financial hallucination:
 
 1. **Ingestion & Sanitization**: HTML DOM parsing, boilerplate removal, structure-aware header chunking (300–500 tokens), and metadata payload tagging (`source_url`, `doc_category`, `last_crawled_at`).
-2. **Hybrid Indexing**: Combines Dense Embeddings (`BAAI/bge-large-en-v1.5` / Cosine similarity) with Sparse BM25 Keyword Search into ChromaDB Local Store for financial terms and exact numbers.
+2. **Hybrid Indexing**: Combines Dense Embeddings (`BAAI/bge-small-en-v1.5` / Cosine similarity) with Sparse BM25 Keyword Search into ChromaDB Local Store for financial terms and exact numbers.
 3. **Pre-Retrieval Guardrails**: PII scrubber (PAN, Aadhaar, Folio redaction) and Zero-Shot Intent Classifier routing advisory queries to the Refusal Engine.
 4. **Retrieval & Re-ranking**: Reciprocal Rank Fusion (RRF) candidate search + Cross-Encoder (`bge-reranker-large`) re-scoring to return Top-3 context chunks.
 5. **Constrained Generation**: LLM generation (`temperature=0.0`) enforcing ≤3 sentences, 1 primary citation link, and mandatory source timestamp footer.

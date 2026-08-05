@@ -59,7 +59,7 @@ def reciprocal_rank_fusion(
 def search_dense(
     query: str, top_n: int = 20, where_filter: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, Any]]:
-    """Search ChromaDB using dense embeddings from BAAI/bge-large-en-v1.5."""
+    """Search ChromaDB using dense embeddings from BAAI/bge-small-en-v1.5."""
     model = get_embedding_model()
     # Format query with BGE instruction prefix
     formatted_query = f"{BGE_QUERY_PREFIX}{query}"
@@ -141,7 +141,7 @@ def hybrid_search(
     weight_sparse: float = 0.4,
 ) -> List[Dict[str, Any]]:
     """
-    Perform Hybrid Search combining Dense (bge-large-en-v1.5 + ChromaDB) and Sparse (BM25).
+    Perform Hybrid Search combining Dense (bge-small-en-v1.5 + ChromaDB) and Sparse (BM25).
     Returns Top-N RRF fused candidate chunks.
     """
     logger.info(f"Executing Hybrid Search for query: '{query}'")

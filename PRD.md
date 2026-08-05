@@ -147,7 +147,7 @@ For full technical diagrams, latency SLAs, and component schemas, refer to the d
 
 **Summary Architecture Stack:**
 - **Ingestion**: HTML DOM Sanitizer + Structure-Aware Header Chunking (300-500 tokens, 50-token overlap) with rich JSON payload metadata (`source_url`, `doc_category`, `last_crawled_at`).
-- **Indexing & Hybrid Search**: Reciprocal Rank Fusion (RRF) combining Dense Vectors (`BAAI/bge-large-en-v1.5` / Cosine distance) + Sparse BM25 Keyword Search into ChromaDB Local Store for exact numbers & financial terms.
+- **Indexing & Hybrid Search**: Reciprocal Rank Fusion (RRF) combining Dense Vectors (`BAAI/bge-small-en-v1.5` / Cosine distance) + Sparse BM25 Keyword Search into ChromaDB Local Store for exact numbers & financial terms.
 - **Pre-Retrieval Guardrails**: Regex PII scrubber (redacts PAN, Aadhaar, Folio numbers) + Zero-Shot Intent Classifier routing non-factual queries to the Refusal Engine.
 - **Re-Ranking**: Cross-Encoder (`bge-reranker-large`) narrowing Top-20 candidates down to Top-3 context chunks.
 - **Generation & Constraints**: Deterministic LLM (`temp=0.0`) constrained to ≤3 sentences, 1 primary citation URL, and mandatory `"Last updated from sources: <date>"` footer.

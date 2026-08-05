@@ -1,4 +1,4 @@
-"""Indexer module for Dense (BAAI/bge-large-en-v1.5 + ChromaDB) and Sparse (BM25) Indexing."""
+"""Indexer module for Dense (BAAI/bge-small-en-v1.5 + ChromaDB) and Sparse (BM25) Indexing."""
 
 import logging
 import pickle
@@ -27,7 +27,7 @@ _CHROMA_CLIENT: Optional[chromadb.PersistentClient] = None
 
 
 def get_embedding_model() -> SentenceTransformer:
-    """Load and cache the BAAI/bge-large-en-v1.5 dense embedding model."""
+    """Load and cache the BAAI/bge-small-en-v1.5 dense embedding model."""
     global _EMBEDDING_MODEL
     if _EMBEDDING_MODEL is None:
         logger.info(f"Loading Dense Embedding Model: {EMBEDDING_MODEL_NAME}")
@@ -97,7 +97,7 @@ def index_chunks(chunks: List[DocumentChunk]) -> int:
 
     logger.info(f"Starting Dense & Sparse Indexing for {len(chunks)} chunks...")
 
-    # Step 1: Compute Dense Embeddings using BAAI/bge-large-en-v1.5
+    # Step 1: Compute Dense Embeddings using BAAI/bge-small-en-v1.5
     model = get_embedding_model()
     texts = [chunk.text for chunk in chunks]
     embeddings = model.encode(texts, show_progress_bar=False, normalize_embeddings=True).tolist()

@@ -27,7 +27,7 @@ def answer_user_query(raw_query: str) -> Dict[str, Any]:
     1. PII Scrubbing (PAN, Aadhaar, Folio #, Phone, Email, OTP)
     2. Intent Classification (Factual vs Advisory/Comparative vs Out-of-Corpus)
     3. Refusal Engine Routing (for non-factual queries)
-    4. Hybrid Retrieval (bge-large-en-v1.5 + ChromaDB + BM25)
+    4. Hybrid Retrieval (bge-small-en-v1.5 + ChromaDB + BM25)
     5. Cross-Encoder Re-Ranking (Top-3 context selection)
     6. Constrained LLM Generation (temp=0.0)
     7. Post-Processing Compliance Validation (<=3 sentences, 1 citation, footer)

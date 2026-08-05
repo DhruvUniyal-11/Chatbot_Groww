@@ -55,7 +55,7 @@ Implement Dense Vector Indexing (ChromaDB / FAISS) and Sparse Keyword Indexing (
 #### Proposed Changes
 
 ##### [NEW] [src/retrieval/indexer.py](file:///c:/project_cursor/RAG%202.0/src/retrieval/indexer.py)
-- Dense vector embedding using HuggingFace `BAAI/bge-large-en-v1.5` into ChromaDB Local Persistent Store (`chromadb.PersistentClient`) and sparse BM25 indexing over tokenized chunk texts.
+- Dense vector embedding using HuggingFace `BAAI/bge-small-en-v1.5` into ChromaDB Local Persistent Store (`chromadb.PersistentClient`) and sparse BM25 indexing over tokenized chunk texts.
 
 ##### [NEW] [src/retrieval/hybrid_retriever.py](file:///c:/project_cursor/RAG%202.0/src/retrieval/hybrid_retriever.py)
 - Reciprocal Rank Fusion (RRF) search engine combining dense vector scores ($w=0.6$) and BM25 scores ($w=0.4$).

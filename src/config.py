@@ -17,8 +17,8 @@ for d in [DATA_DIR, RAW_DATA_DIR, PROCESSED_DATA_DIR, CHROMA_PERSIST_DIR]:
     os.makedirs(d, exist_ok=True)
 
 # Vector Store & Embedding Configuration
-EMBEDDING_MODEL_NAME = "BAAI/bge-large-en-v1.5"
-EMBEDDING_DIMENSION = 1024
+EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
+EMBEDDING_DIMENSION = 384
 CHROMA_COLLECTION_NAME = "hdfc_mutual_fund_facts"
 
 # Reranker Configuration
