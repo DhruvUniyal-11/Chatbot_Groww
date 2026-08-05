@@ -1,0 +1,28 @@
+[
+  {
+    "text": "[HDFC Mutual Fund TER Reports > Total Expense Ratio]\n- Total Expense Ratio of Mutual Fund Schemes\n- Notices\n\nTER Report for July, 2026",
+    "metadata": {
+      "chunk_id": "18677394_chunk_001",
+      "source_url": "https://www.hdfcfund.com/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/reports",
+      "source_domain": "hdfcfund.com",
+      "scheme_name": "HDFC Mutual Fund TER Reports",
+      "doc_category": "TER Disclosures",
+      "section_header": "Total Expense Ratio",
+      "last_crawled_at": "2026-08-05T15:44:41.299007+00:00",
+      "content_hash": "5c426395a4efa6d85e82e3b4fbac4304"
+    }
+  },
+  {
+    "text": "[HDFC AMC Investor Portal > Services]\nYour one-stop destination for seamless mutual fund transactions and support\n\nE-Services\n\nOther Services\n\nInvestor Awareness",
+    "metadata": {
+      "chunk_id": "a00f91a9_chunk_001",
+      "source_url": "https://www.hdfcfund.com/investor-services",
+      "source_domain": "hdfcfund.com",
+      "scheme_name": "HDFC AMC Investor Portal",
+      "doc_category": "Investor Services",
+      "section_header": "Services",
+      "last_crawled_at": "2026-08-05T15:44:43.028400+00:00",
+      "content_hash": "41905115275de64c81996c8bf5c9616f"
+    }
+  }
+]
