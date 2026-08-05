@@ -8,7 +8,14 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from src.config import DISCLAIMER_TEXT
-from src.pipeline import answer_user_query
+
+# Restrict multi-threading memory consumption on cloud free tier (512MB RAM)
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 logger = logging.getLogger(__name__)
 
@@ -402,6 +409,9 @@ def chat_endpoint(request: ChatRequest):
     if not request.query or not request.query.strip():
         raise HTTPException(status_code=400, detail="Query string cannot be empty.")
     
+    # Lazy import pipeline to ensure instant server boot under 512MB RAM
+    from src.pipeline import answer_user_query
+
     logger.info(f"Received API Chat Request: '{request.query}'")
     response_data = answer_user_query(request.query)
     return response_data

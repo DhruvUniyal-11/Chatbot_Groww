@@ -18,7 +18,9 @@ def get_reranker_model() -> Optional[CrossEncoder]:
     if _RERANKER_MODEL is None:
         logger.info(f"Loading Cross-Encoder Re-ranker Model: {RERANKER_MODEL_NAME}")
         try:
-            _RERANKER_MODEL = CrossEncoder(RERANKER_MODEL_NAME, max_length=512)
+            import torch
+            torch.set_num_threads(1)
+            _RERANKER_MODEL = CrossEncoder(RERANKER_MODEL_NAME, max_length=512, device="cpu")
         except Exception as e:
             logger.error(f"Failed to load Cross-Encoder model {RERANKER_MODEL_NAME}: {e}")
             _RERANKER_MODEL = None

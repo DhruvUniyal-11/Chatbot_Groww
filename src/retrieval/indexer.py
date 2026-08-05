@@ -31,7 +31,12 @@ def get_embedding_model() -> SentenceTransformer:
     global _EMBEDDING_MODEL
     if _EMBEDDING_MODEL is None:
         logger.info(f"Loading Dense Embedding Model: {EMBEDDING_MODEL_NAME}")
-        _EMBEDDING_MODEL = SentenceTransformer(EMBEDDING_MODEL_NAME)
+        try:
+            import torch
+            torch.set_num_threads(1)
+        except Exception:
+            pass
+        _EMBEDDING_MODEL = SentenceTransformer(EMBEDDING_MODEL_NAME, device="cpu")
     return _EMBEDDING_MODEL
 
 
