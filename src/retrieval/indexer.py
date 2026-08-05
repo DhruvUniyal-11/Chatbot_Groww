@@ -108,12 +108,30 @@ def index_chunks(chunks: List[DocumentChunk]) -> int:
 
     # Step 2: Add/Upsert into ChromaDB
     collection = get_chroma_collection()
-    collection.upsert(
-        ids=ids,
-        embeddings=embeddings,
-        documents=texts,
-        metadatas=metadatas,
-    )
+    try:
+        collection.upsert(
+            ids=ids,
+            embeddings=embeddings,
+            documents=texts,
+            metadatas=metadatas,
+        )
+    except Exception as e:
+        if "dimension" in str(e).lower():
+            logger.warning(f"Embedding dimension mismatch detected ({e}). Resetting ChromaDB collection...")
+            client = get_chroma_client()
+            try:
+                client.delete_collection(name=CHROMA_COLLECTION_NAME)
+            except Exception:
+                pass
+            collection = get_chroma_collection()
+            collection.upsert(
+                ids=ids,
+                embeddings=embeddings,
+                documents=texts,
+                metadatas=metadatas,
+            )
+        else:
+            raise e
     logger.info(f"Upserted {len(chunks)} embeddings into ChromaDB collection '{CHROMA_COLLECTION_NAME}'.")
 
     # Step 3: Build and persist BM25 Index
